@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { navItems } from '../data'
+import { navItems, secondaryNavItems } from '../data'
 
 export function Sidebar() {
   return (
@@ -84,6 +84,44 @@ export function Sidebar() {
                     flex: 'none',
                   }}
                 />
+              </div>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
+      <div
+        style={{
+          fontSize: 10.5,
+          letterSpacing: '.14em',
+          color: '#6e7193',
+          textTransform: 'uppercase',
+          fontWeight: 700,
+          padding: '18px 10px 8px',
+        }}
+      >
+        Workspace
+      </div>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        {secondaryNavItems.map((n) => (
+          <NavLink key={n.path} to={n.path} style={{ textDecoration: 'none' }}>
+            {({ isActive }) => (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 11,
+                  padding: '11px 10px',
+                  borderRadius: 11,
+                  fontSize: 14,
+                  fontWeight: isActive ? 700 : 500,
+                  cursor: 'pointer',
+                  background: isActive ? 'var(--primary)' : 'transparent',
+                  color: isActive ? '#fff' : '#b9bbcf',
+                }}
+              >
+                <span style={{ width: 24, textAlign: 'center', fontSize: 15, flex: 'none' }}>{n.icon}</span>
+                <span style={{ flex: 1 }}>{n.label}</span>
               </div>
             )}
           </NavLink>

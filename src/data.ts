@@ -146,6 +146,14 @@ export function toPolyline(arr: number[], max: number, w: number, h: number, pad
 export const purchaseSalesPts = toPolyline(purchaseSales, 80, 1000, 280, 20)
 export const purchaseBuyPts = toPolyline(purchaseBuy, 80, 1000, 280, 20)
 
+// Grouped-bar heights (% of axis max) for the Purchase vs Sales chart.
+const purchaseChartMax = 80
+export const purchaseTrend = purchaseMonths.map((m, i) => ({
+  m,
+  salesH: Math.round((purchaseSales[i] / purchaseChartMax) * 100) + '%',
+  buyH: Math.round((purchaseBuy[i] / purchaseChartMax) * 100) + '%',
+}))
+
 export const topItems = [
   { name: 'Limestone', amt: '₹22L', w: '100%', bar: 'var(--primary)', note: NBSP },
   { name: 'Power', amt: '₹8L', w: '40%', bar: 'var(--accent)', note: 'up 6% on the rate revision' },
@@ -232,7 +240,13 @@ export const navItems: { key: ScreenKey; label: string; icon: string; path: stri
   { key: 'sales', label: 'Sales', icon: '↗', path: '/sales' },
   { key: 'inventory', label: 'Inventory', icon: '▦', path: '/inventory' },
   { key: 'purchase', label: 'Purchase', icon: '⇄', path: '/purchase' },
-  { key: 'payments', label: 'Payments', icon: '₹', path: '/payments' },
+  { key: 'payments', label: 'AR & AP', icon: '₹', path: '/ar-ap' },
+]
+
+// Secondary sidebar items below the dashboards group.
+export const secondaryNavItems: { label: string; icon: string; path: string }[] = [
+  { label: 'Reports', icon: '▤', path: '/reports' },
+  { label: 'Settings', icon: '⚙', path: '/settings' },
 ]
 
 export const mobileTitles: Record<ScreenKey, { k: string; t: string }> = {
@@ -240,5 +254,5 @@ export const mobileTitles: Record<ScreenKey, { k: string; t: string }> = {
   sales: { k: 'This month vs last year', t: 'Sales' },
   inventory: { k: "What's in the yard", t: 'Inventory' },
   purchase: { k: 'What you spend', t: 'Purchase' },
-  payments: { k: 'Money in, money owed', t: 'Payments' },
+  payments: { k: 'Money in, money owed', t: 'AR & AP' },
 }

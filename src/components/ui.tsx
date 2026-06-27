@@ -118,6 +118,62 @@ export function PillToggle({
   )
 }
 
+// A rounded search input matching the card surface.
+export function SearchBox({ placeholder, width = 280 }: { placeholder: string; width?: number | string }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        width,
+        maxWidth: '100%',
+        background: 'var(--card)',
+        border: '1px solid var(--border)',
+        borderRadius: 999,
+        padding: '8px 14px',
+      }}
+    >
+      <span style={{ color: 'var(--muted)', fontSize: 14 }}>⌕</span>
+      <input
+        placeholder={placeholder}
+        style={{
+          border: 'none',
+          outline: 'none',
+          background: 'transparent',
+          flex: 1,
+          fontFamily: 'inherit',
+          fontSize: 13,
+          color: 'var(--ink)',
+        }}
+      />
+    </div>
+  )
+}
+
+// "Filters" + "Export" header actions shown on data-heavy screens.
+export function HeaderActions() {
+  const btn: CSSProperties = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    background: 'var(--card)',
+    border: '1px solid var(--border)',
+    borderRadius: 10,
+    padding: '8px 14px',
+    fontSize: 12.5,
+    fontWeight: 600,
+    color: 'var(--ink)',
+    cursor: 'pointer',
+  }
+  return (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <button style={btn}>⚐ Filters</button>
+      <button style={btn}>⤓ Export</button>
+    </div>
+  )
+}
+
 export function Footnote() {
   return (
     <div style={{ fontSize: 11.5, color: 'var(--muted)', textAlign: 'center', paddingTop: 18 }}>

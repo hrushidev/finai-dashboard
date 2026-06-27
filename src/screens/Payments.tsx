@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Footnote, PillToggle, ScreenHeader, SectionLabel } from '../components/ui'
+import { Card, Footnote, HeaderActions, PillToggle, ScreenHeader, SearchBox, SectionLabel } from '../components/ui'
 import { aging, chase, collectMonths, collectPts, impactBadge, paymentsInsights, paymentsKpis, paymentsPeriods } from '../data'
 
 export default function Payments() {
@@ -9,13 +9,15 @@ export default function Payments() {
   return (
     <div style={{ padding: 28 }}>
       <ScreenHeader
-        title="Payments"
+        title="AR & AP"
         subtitle="Money in, money owed"
         right={<PillToggle options={['Receivables', 'Payables']} active={view} onChange={setView} />}
       />
 
-      {/* PERIOD FILTER */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
+      {/* SEARCH + PERIOD FILTER */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18 }}>
+        <SearchBox placeholder={`Search ${view.toLowerCase()}…`} />
+        <div style={{ display: 'flex', gap: 8 }}>
         {paymentsPeriods.map((label) => {
           const on = label === period
           return (
@@ -37,6 +39,10 @@ export default function Payments() {
             </div>
           )
         })}
+        </div>
+        <div style={{ marginLeft: 'auto' }}>
+          <HeaderActions />
+        </div>
       </div>
 
       {/* KPI ROW */}

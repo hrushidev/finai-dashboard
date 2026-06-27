@@ -14,8 +14,9 @@ export default function Sales() {
       />
 
       {/* KPI ROW */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 16 }}>
         <SimpleKpi label="Revenue (MTD)" value="₹68.5L" delta="▲ 12%" note="vs April" deltaColor="var(--up)" />
+        <SimpleKpi label="Gross Profit (MTD)" value="₹15.4L" delta="▲ 14.1%" note="vs April" deltaColor="var(--up)" />
         <SimpleKpi label="Active Customers" value="14" delta="▲ 2 more" note="vs April" deltaColor="var(--up)" />
         <SimpleKpi label="Top Item" value="OPC 43" delta="▲ 9%" note="share of sales" deltaColor="var(--up)" />
       </div>

@@ -1,15 +1,7 @@
 import { useState } from 'react'
 import { Card, Footnote, InsightRow, PillToggle, ScreenHeader, SectionLabel } from '../components/ui'
 import { Bar, LegendSwatch, SimpleKpi } from './Sales'
-import {
-  purchaseBuyPts,
-  purchaseInsights,
-  purchaseKpis,
-  purchaseMonths,
-  purchaseSalesPts,
-  suppliers,
-  topItems,
-} from '../data'
+import { purchaseInsights, purchaseKpis, purchaseTrend, suppliers, topItems } from '../data'
 
 export default function Purchase() {
   const [view, setView] = useState('Items')
@@ -26,7 +18,7 @@ export default function Purchase() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginBottom: 16 }}>
         <SimpleKpi label="Spend (MTD)" value="₹45L" delta="▲ 3%" note="vs April" deltaColor="var(--up)" />
         <SimpleKpi label="Purchase / Sales" value="66%" delta="margin widening" note="" deltaColor="var(--up)" />
-        <SimpleKpi label="Cost per Tonne" value="₹1,860" delta="produced" note="" deltaColor="var(--muted)" />
+        <SimpleKpi label="Top Suppliers (MTD)" value="₹18.4L" delta="View top suppliers →" note="" deltaColor="var(--primary)" />
       </div>
 
       {/* PURCHASE VS SALES LINE */}
@@ -34,23 +26,30 @@ export default function Purchase() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
           <SectionLabel>Purchase vs Sales · 12 months</SectionLabel>
           <div style={{ display: 'flex', gap: 18, fontSize: 12, color: 'var(--muted)' }}>
-            <LegendSwatch color="var(--primary)" label="Sales" line />
-            <LegendSwatch color="var(--accent)" label="Purchase" line />
+            <LegendSwatch color="var(--primary)" label="Sales" />
+            <LegendSwatch color="var(--accent)" label="Purchase" />
           </div>
         </div>
-        <div style={{ position: 'relative' }}>
-          <svg viewBox="0 0 1000 280" preserveAspectRatio="none" style={{ width: '100%', height: 220, display: 'block' }}>
-            {[70, 140, 210].map((y) => (
-              <line key={y} x1="0" y1={y} x2="1000" y2={y} stroke="var(--border)" strokeWidth="1" />
-            ))}
-            <polyline points={purchaseSalesPts} fill="none" stroke="var(--primary)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-            <polyline points={purchaseBuyPts} fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-          </svg>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 11, color: 'var(--muted)' }}>
-            {purchaseMonths.map((m) => (
-              <span key={m}>{m}</span>
-            ))}
-          </div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 220, paddingBottom: 24, position: 'relative' }}>
+          {purchaseTrend.map((t) => (
+            <div
+              key={t.m}
+              style={{
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                height: '100%',
+                justifyContent: 'flex-end',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, width: '100%', height: '100%', justifyContent: 'center' }}>
+                <div style={{ width: '38%', background: 'var(--primary)', borderRadius: '4px 4px 0 0', height: t.salesH }} />
+                <div style={{ width: '38%', background: 'var(--accent)', borderRadius: '4px 4px 0 0', height: t.buyH }} />
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, position: 'absolute', bottom: 0 }}>{t.m}</div>
+            </div>
+          ))}
         </div>
       </Card>
 
