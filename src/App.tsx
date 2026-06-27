@@ -7,6 +7,8 @@ import Inventory from './screens/Inventory'
 import Purchase from './screens/Purchase'
 import Payments from './screens/Payments'
 import Placeholder from './screens/Placeholder'
+import ItemProfitability from './screens/ItemProfitability'
+import CustomerProfitability from './screens/CustomerProfitability'
 import MobileApp from './mobile/MobileApp'
 
 export default function App() {
@@ -21,6 +23,8 @@ export default function App() {
         <Route path="/purchase" element={<Purchase />} />
         <Route path="/ar-ap" element={<Payments />} />
         <Route path="/payments" element={<Navigate to="/ar-ap" replace />} />
+        <Route path="/profitability/items" element={<ItemProfitability />} />
+        <Route path="/profitability/customers" element={<CustomerProfitability />} />
         <Route path="/reports" element={<Placeholder title="Reports" subtitle="Saved and scheduled reports" />} />
         <Route path="/settings" element={<Placeholder title="Settings" subtitle="Workspace and account preferences" />} />
       </Route>

@@ -233,6 +233,98 @@ export function impactBadge(impact: Impact): CSSProperties {
   return { fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 6, background: bg, color }
 }
 
+// ----------------------------------------------------- profitability data ---
+// Format a rupee amount with Indian digit grouping (e.g. 7,16,24,084).
+export function inr(n: number): string {
+  const neg = n < 0
+  const s = Math.round(Math.abs(n)).toString()
+  let last3 = s.slice(-3)
+  let rest = s.slice(0, -3)
+  if (rest) last3 = ',' + last3
+  rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',')
+  return (neg ? '−₹' : '₹') + rest + last3
+}
+
+export function pct(n: number): string {
+  return (n < 0 ? '−' : '') + Math.abs(n).toFixed(1) + '%'
+}
+
+export type ProfitRow = {
+  name: string
+  qty: string
+  sales: number
+  purchase: number
+  gross: number
+  grossPct: number
+  expense: number
+  net: number
+  netPct: number
+}
+
+// Build a row from sales, gross-margin fraction and an expense fraction of
+// gross — so every derived figure stays internally consistent.
+function profit(name: string, qty: string, sales: number, gpr: number, expFrac: number): ProfitRow {
+  const gross = Math.round(sales * gpr)
+  const purchase = sales - gross
+  const expense = Math.round(gross * expFrac)
+  const net = gross - expense
+  return {
+    name,
+    qty,
+    sales,
+    purchase,
+    gross,
+    grossPct: (gross / sales) * 100,
+    expense,
+    net,
+    netPct: (net / sales) * 100,
+  }
+}
+
+export function profitTotals(rows: ProfitRow[]): Omit<ProfitRow, 'name' | 'qty'> & { name: string; qty: string } {
+  const sum = (sel: (r: ProfitRow) => number) => rows.reduce((a, r) => a + sel(r), 0)
+  const sales = sum((r) => r.sales)
+  const gross = sum((r) => r.gross)
+  const net = sum((r) => r.net)
+  return {
+    name: 'TOTAL',
+    qty: '',
+    sales,
+    purchase: sum((r) => r.purchase),
+    gross,
+    grossPct: (gross / sales) * 100,
+    expense: sum((r) => r.expense),
+    net,
+    netPct: (net / sales) * 100,
+  }
+}
+
+// Item-wise (ready-mix concrete grades).
+export const itemProfit: ProfitRow[] = [
+  profit('M-30', '1,22,150 m³', 71624084, 0.39, 0.62),
+  profit('M-30 FF', '78,400 m³', 46740250, 0.33, 0.68),
+  profit('M-35', '94,300 m³', 58210900, 0.36, 0.6),
+  profit('M-35 FF', '41,200 m³', 27430500, 0.31, 0.71),
+  profit('M-40', '63,500 m³', 41250000, 0.34, 0.66),
+  profit('M-45', '28,900 m³', 19840000, 0.29, 0.78),
+  profit('M-20', '15,400 m³', 9860000, 0.22, 1.15),
+  profit('M-25', '11,200 m³', 7130000, 0.18, 1.32),
+]
+
+// Customer-wise (top 10 by sales).
+export const customerProfit: ProfitRow[] = [
+  profit('SVN Constructions Pvt Ltd', '46,800 m³', 31260000, 0.31, 0.6),
+  profit('Krija Engineers LLP', '38,200 m³', 25430000, 0.34, 0.58),
+  profit('UC Punawale Skyscrapers LLP', '34,500 m³', 22810000, 0.33, 0.61),
+  profit('Shree Infra Solution', '29,900 m³', 19640000, 0.3, 0.64),
+  profit('Arun Sheth and Company', '24,700 m³', 16120000, 0.28, 0.67),
+  profit('Unique Spaces LLP', '21,300 m³', 13980000, 0.32, 0.62),
+  profit('ZSN Infra LLP', '18,600 m³', 11740000, 0.26, 0.74),
+  profit('Sapthagiri Infra', '14,200 m³', 8910000, 0.21, 0.98),
+  profit('BR Square LLP', '10,800 m³', 6620000, 0.17, 1.28),
+  profit('Pinnacle Realty LLP', '8,400 m³', 5040000, 0.15, 1.42),
+]
+
 // --------------------------------------------------------- navigation map ---
 export type ScreenKey = 'overview' | 'sales' | 'inventory' | 'purchase' | 'payments'
 export const navItems: { key: ScreenKey; label: string; icon: string; path: string }[] = [

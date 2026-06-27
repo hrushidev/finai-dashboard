@@ -1,9 +1,13 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Card, Footnote, ScreenHeader, SectionLabel, ViewAll } from '../components/ui'
+import { ProfitabilityTable } from '../components/ProfitabilityTable'
 import {
   actions,
   attention,
+  customerProfit,
   impactBadge,
+  itemProfit,
   movers,
   overviewPeriods,
   payables,
@@ -62,6 +66,9 @@ export default function Overview() {
 
       {/* MONEY FLOW */}
       <MoneyFlow />
+
+      {/* PROFITABILITY */}
+      <ProfitabilitySection />
 
       {/* ACTION + ATTENTION */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
@@ -415,6 +422,53 @@ function MoneyFlow() {
 
 function Arrow() {
   return <div style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 20 }}>→</div>
+}
+
+function ProfitabilitySection() {
+  const [tab, setTab] = useState<'item' | 'party'>('item')
+  const isItem = tab === 'item'
+  const tabBtn = (active: boolean) => ({
+    fontSize: 12.5,
+    fontWeight: 600,
+    padding: '7px 15px',
+    borderRadius: 999,
+    cursor: 'pointer',
+    background: active ? 'var(--primary)' : 'transparent',
+    color: active ? '#fff' : 'var(--muted)',
+  })
+
+  return (
+    <Card style={{ padding: 24, marginBottom: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <div>
+          <SectionLabel>Profitability Table (MTD)</SectionLabel>
+          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>
+            Gross and net margin {isItem ? 'by product grade' : 'by customer'}
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ display: 'flex', gap: 6, padding: 4, background: 'var(--bg)', borderRadius: 999 }}>
+            <div onClick={() => setTab('item')} style={tabBtn(isItem)}>
+              Item-wise
+            </div>
+            <div onClick={() => setTab('party')} style={tabBtn(!isItem)}>
+              Party-wise
+            </div>
+          </div>
+          <Link
+            to={isItem ? '/profitability/items' : '/profitability/customers'}
+            style={{ fontSize: 12, color: 'var(--primary)', fontWeight: 700 }}
+          >
+            View full report →
+          </Link>
+        </div>
+      </div>
+      <ProfitabilityTable
+        rows={isItem ? itemProfit : customerProfit}
+        firstCol={isItem ? 'Item (Grade)' : 'Customer'}
+      />
+    </Card>
+  )
 }
 
 function LedgerColumn({

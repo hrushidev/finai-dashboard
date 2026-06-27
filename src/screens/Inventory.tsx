@@ -94,12 +94,22 @@ export default function Inventory() {
 
         <Card>
           <SectionLabel style={{ marginBottom: 4 }}>Cycle Health</SectionLabel>
-          <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.45, marginBottom: 18 }}>
+          <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.45, marginBottom: 14 }}>
             Healthy overall — light on clinker, heavy on OPC 53.
           </div>
-          <CycleBar label="Raw material" value="₹14L" width="37%" color="var(--primary)" />
-          <CycleBar label="Finished cement" value="₹24L" width="63%" color="var(--accent)" mb={8} />
-          <div style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600 }}>₹6L of it is slow-moving</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+            <DonutGauge center="62%" caption="in healthy cycle" segments={cycleSegments} />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {cycleSegments.map((s) => (
+                <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 3, background: s.color, flex: 'none' }} />
+                  <span style={{ flex: 1, fontSize: 13, fontWeight: 500 }}>{s.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700 }}>{s.value}%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600, marginTop: 16 }}>₹6L of it is slow-moving</div>
         </Card>
       </div>
 
@@ -127,27 +137,55 @@ export default function Inventory() {
   )
 }
 
-function CycleBar({
-  label,
-  value,
-  width,
-  color,
-  mb = 16,
-}: {
-  label: string
-  value: string
-  width: string
-  color: string
-  mb?: number
-}) {
+type CycleSegment = { label: string; value: number; color: string }
+const cycleSegments: CycleSegment[] = [
+  { label: 'Healthy (sold < 15 d)', value: 34, color: 'var(--up)' },
+  { label: 'Moderate (15–30 d)', value: 28, color: 'var(--primary)' },
+  { label: 'Slow / dead (> 30 d)', value: 38, color: 'var(--accent)' },
+]
+
+// Conic-gradient donut: segments are drawn in order, with a hollow centre that
+// shows a headline figure.
+function DonutGauge({ center, caption, segments }: { center: string; caption: string; segments: CycleSegment[] }) {
+  let acc = 0
+  const stops = segments
+    .map((s) => {
+      const from = acc
+      acc += s.value
+      return `${s.color} ${from}% ${acc}%`
+    })
+    .join(', ')
   return (
-    <div style={{ marginBottom: mb }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 7 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 600 }}>{label}</span>
-        <span style={{ fontSize: 13.5, fontWeight: 700 }}>{value}</span>
-      </div>
-      <div style={{ height: 9, background: 'var(--bg)', borderRadius: 6, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width, background: color, borderRadius: 6 }} />
+    <div
+      style={{
+        width: 132,
+        height: 132,
+        borderRadius: '50%',
+        flex: 'none',
+        background: `conic-gradient(${stops})`,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          width: 92,
+          height: 92,
+          borderRadius: '50%',
+          background: 'var(--card)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <div className="figure" style={{ fontSize: 26, fontWeight: 600, letterSpacing: '-.02em' }}>
+          {center}
+        </div>
+        <div style={{ fontSize: 10, color: 'var(--muted)', textAlign: 'center', lineHeight: 1.2, marginTop: 2, maxWidth: 72 }}>
+          {caption}
+        </div>
       </div>
     </div>
   )
