@@ -5,6 +5,9 @@ the next-iteration spec on top of the initial Indigo Punch build.
 
 Legend: ✅ built · ⚠️ exists but needs change · ❌ new
 
+> **v2 status:** all action items below have been implemented (commits on the
+> `dashboard-v2` branch). The table reflects the original review state.
+
 ## Global (across all screens)
 
 | # | Feedback | Status | Action |

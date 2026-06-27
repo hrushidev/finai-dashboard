@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Footnote, HeaderActions, PillToggle, ScreenHeader, SearchBox, SectionLabel } from '../components/ui'
+import { Card, Footnote, PillToggle, ScreenHeader, SearchBox, SectionLabel } from '../components/ui'
 import { fastest, inventoryInsights, inventoryKpis, reorder, slowest } from '../data'
 
 export default function Inventory() {
@@ -13,12 +13,9 @@ export default function Inventory() {
         right={<PillToggle options={['All stock', 'Raw material', 'Finished']} active={view} onChange={setView} />}
       />
 
-      {/* SEARCH + ACTIONS */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+      {/* SEARCH */}
+      <div style={{ marginBottom: 16 }}>
         <SearchBox placeholder="Search item, category or location…" width={340} />
-        <div style={{ marginLeft: 'auto' }}>
-          <HeaderActions />
-        </div>
       </div>
 
       {/* KPI ROW */}

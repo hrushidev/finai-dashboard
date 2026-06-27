@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Footnote, HeaderActions, PillToggle, ScreenHeader, SearchBox, SectionLabel } from '../components/ui'
+import { Card, Footnote, PillToggle, ScreenHeader, SearchBox, SectionLabel } from '../components/ui'
 import { aging, chase, collectMonths, collectPts, impactBadge, paymentsInsights, paymentsKpis, paymentsPeriods } from '../data'
 
 export default function Payments() {
@@ -39,9 +39,6 @@ export default function Payments() {
             </div>
           )
         })}
-        </div>
-        <div style={{ marginLeft: 'auto' }}>
-          <HeaderActions />
         </div>
       </div>
 
